@@ -1,5 +1,5 @@
 import axios from "axios"
-import openai from "../configs/openai.js"
+import googleGenAI from "../configs/openai.js"
 import Chat from "../models/Chat.js"
 import User from "../models/User.js"
 import {v2 as cloudinary} from 'cloudinary'
@@ -26,17 +26,22 @@ export const textMessageController=async (req,res)=>{
         
         chat.messages.push({role:"user",content:prompt,timestamp:Date.now(),isImage:false})
 
-        const {choices} = await openai.chat.completions.create({
-            model: "gemini-2.0-flash",
-            messages: [
+        const response = await googleGenAI.models.generateContent({
+            model: "gemini-2.5-flash",
+            contents: [
                 {
                     role: "user",
-                    content:prompt,
-                },
-            ],
+                    parts: [{ text: prompt }]
+                }
+            ]
         });
         
-        const reply={...choices[0].message,timestamp:Date.now(),isImage:false}
+        const reply = {
+            role: "assistant",
+            content: response.text,
+            timestamp: Date.now(),
+            isImage: false
+        };
         res.json({success:true,reply})
 
         chat.messages.push(reply)

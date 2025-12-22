@@ -1,8 +1,7 @@
-import {OpenAI} from "openai";
 
-const openai = new OpenAI({
+import { GoogleGenAI } from "@google/genai";
+const googleGenAI = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
-    baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
 });
 
-export default openai
+export default googleGenAI
